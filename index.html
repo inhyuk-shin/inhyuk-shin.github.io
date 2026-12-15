@@ -342,29 +342,61 @@
       color: var(--muted);
     }
 
-    .honor-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .honor-badge {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .honor-rank {
+    .edu-stat {
       font-family: "JetBrains Mono", "Pretendard", monospace;
       font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
     }
+
+    .course-toggle {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .course-toggle > summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .course-toggle > summary::-webkit-details-marker { display: none; }
+
+    .course-toggle > summary:hover { background: var(--blue-soft); }
+
+    .course-toggle > summary:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+
+    .course-arrow {
+      display: inline-block;
+      font-size: 9px;
+      transition: transform 0.15s ease;
+    }
+
+    .course-toggle[open] > summary .course-arrow { transform: rotate(90deg); }
+
+    .course-count {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .course-toggle[open] > summary {
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .course-toggle .course-grid { padding: 5px; }
 
     .course-title {
       font-size: 11px;
@@ -868,15 +900,17 @@
                   <span class="gpa-label">Cumulative GPA</span>
                   <span class="gpa-score">4.15 <span>/ 4.5</span></span>
                 </div>
-                <div class="course-title">핵심 전공 이수 과목</div>
-                <div class="course-grid">
-                  <div class="course-row"><span class="course-name">구매공급관리</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">공급사슬관리</span><span class="course-grade">A</span></div>
-                  <div class="course-row"><span class="course-name">오퍼레이션스경영특수연구</span><span class="course-grade">A</span></div>
-                  <div class="course-row"><span class="course-name">서비스운영관리</span><span class="course-grade">A</span></div>
-                  <div class="course-row"><span class="course-name">경영·경제통계</span><span class="course-grade">A</span></div>
-                  <div class="course-row"><span class="course-name">경영과학및응용</span><span class="course-grade">B+</span></div>
-                </div>
+                <details class="course-toggle">
+                  <summary><span class="course-arrow">▶</span> 핵심 이수 과목 펼쳐보기 <span class="course-count">(6과목)</span></summary>
+                  <div class="course-grid">
+                    <div class="course-row"><span class="course-name">구매공급관리</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">공급사슬관리</span><span class="course-grade">A</span></div>
+                    <div class="course-row"><span class="course-name">오퍼레이션스경영특수연구</span><span class="course-grade">A</span></div>
+                    <div class="course-row"><span class="course-name">서비스운영관리</span><span class="course-grade">A</span></div>
+                    <div class="course-row"><span class="course-name">경영·경제통계</span><span class="course-grade">A</span></div>
+                    <div class="course-row"><span class="course-name">경영과학및응용</span><span class="course-grade">B+</span></div>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -899,20 +933,19 @@
                   <span class="gpa-label">Cumulative GPA</span>
                   <span class="gpa-score">4.04 <span>/ 4.5</span></span>
                 </div>
-                <div class="honor-row">
-                  <span class="honor-badge">2019학년도 전기 최우등 졸업</span>
-                  <span class="honor-rank">졸업석차 6 / 22</span>
-                </div>
-                <div class="course-title">물류·SCM 핵심 이수 과목 (전부 A+)</div>
-                <div class="course-grid">
-                  <div class="course-row"><span class="course-name">국제물류·운송기업론</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">화물운송론</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">교통과물류</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">물류서비스경영론</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">해운경영론</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">유통관리론</span><span class="course-grade top">A+</span></div>
-                  <div class="course-row"><span class="course-name">CJ 물류비즈니스</span><span class="course-grade top">A+</span></div>
-                </div>
+                <div class="edu-stat">졸업석차 6 / 22 · 총 취득학점 138</div>
+                <details class="course-toggle">
+                  <summary><span class="course-arrow">▶</span> 물류·SCM 핵심 과목 펼쳐보기 <span class="course-count">(7과목)</span></summary>
+                  <div class="course-grid">
+                    <div class="course-row"><span class="course-name">국제물류·운송기업론</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">화물운송론</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">교통과물류</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">물류서비스경영론</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">해운경영론</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">유통관리론</span><span class="course-grade top">A+</span></div>
+                    <div class="course-row"><span class="course-name">CJ 물류비즈니스</span><span class="course-grade top">A+</span></div>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -992,11 +1025,6 @@
               <div class="award-title">제7회 ULS 창의성 공모전 우수상</div>
               <div class="award-sub">한국파렛트풀·한국파렛트컨테이너협회 · 친환경 랩핑 제안 (2020.11)</div>
               <a class="award-link" href="https://ksg.co.kr/news/main_newsView.jsp?pNum=128411" target="_blank" rel="noopener">관련 기사 보기 (코리아쉬핑가제트) ↗</a>
-            </div>
-
-            <div class="award-item">
-              <div class="award-title">인천대학교 2019학년도 전기 최우등 졸업</div>
-              <div class="award-sub">졸업석차 6 / 22 · 총평점평균 4.04 / 4.5 (백분율 95.4%)</div>
             </div>
           </section>
         </aside>
