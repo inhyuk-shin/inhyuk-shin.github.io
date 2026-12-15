@@ -20,6 +20,7 @@
       --accent-line: rgba(29, 78, 216, 0.30);
       --mark: #F4F4F1;
       --btn-bg: rgba(252, 252, 251, 0.88);
+      --veil: rgba(252, 252, 251, 0.88);
       --serif: "Bodoni Moda", "Iowan Old Style", Georgia, "Times New Roman", serif;
       --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
               "Segoe UI", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
@@ -39,6 +40,7 @@
         --accent-line: rgba(147, 180, 255, 0.34);
         --mark: #131315;
         --btn-bg: rgba(11, 11, 12, 0.82);
+        --veil: rgba(11, 11, 12, 0.84);
       }
     }
 
@@ -55,6 +57,7 @@
       --accent-line: rgba(147, 180, 255, 0.34);
       --mark: #131315;
       --btn-bg: rgba(11, 11, 12, 0.82);
+      --veil: rgba(11, 11, 12, 0.84);
     }
 
     /* ── Base ───────────────────────────────────────────────── */
@@ -325,19 +328,21 @@
       width: 46px;
       height: 46px;
       padding: 6px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
+      border: 1px solid rgba(24, 24, 27, 0.10);
+      border-radius: 10px;
       background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(18, 18, 21, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .mark img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 
     .mark.sm { width: 40px; height: 40px; padding: 5px; }
     .mark.xs { width: 38px; height: 38px; padding: 3px; }
-    .mark.lg { width: 96px; height: 40px; padding: 7px 9px; }
+    .mark.lg { width: 92px; height: 38px; padding: 7px 11px; }
 
     .org h3 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.018em; }
     .org p { margin: 3px 0 0; font-size: 13px; color: var(--sub); }
@@ -420,6 +425,13 @@
       line-height: 1.45;
       color: var(--muted);
       letter-spacing: 0;
+    }
+
+    .stat .stat-sub {
+      margin-top: 3px;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: var(--faint);
     }
 
     /* ── Role blocks ────────────────────────────────────────── */
@@ -786,6 +798,27 @@
       .cover-name { font-size: 24px; }
     }
 
+    /* ── Narrow screens: controls sit in a top bar, not over text ── */
+    @media (max-width: 860px) {
+      .controls {
+        position: sticky;
+        top: 0;
+        left: auto;
+        right: auto;
+        width: 100%;
+        justify-content: flex-end;
+        gap: 6px;
+        margin: 0;
+        padding: 9px 20px;
+        background: var(--veil);
+        -webkit-backdrop-filter: saturate(180%) blur(14px);
+        backdrop-filter: saturate(180%) blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .page { padding-top: 20px; }
+    }
+
     /* ── Print (A4) ─────────────────────────────────────────── */
     @page { size: A4; margin: 13mm 14mm 14mm; }
 
@@ -851,6 +884,7 @@
       .stat { padding: 8px 10px 8px 0; }
       .stat b { font-size: 14pt; }
       .stat span { font-size: 7.8pt; margin-top: 2px; }
+      .stat .stat-sub { font-size: 7pt; margin-top: 1px; }
 
       .role { margin-top: 16px; break-inside: auto; }
       .role:first-of-type { margin-top: 16px; }
@@ -973,20 +1007,24 @@
 
           <div class="stats">
             <div class="stat">
-              <b>773<small>건</small></b>
-              <span>논문 사례 데이터<br />(뉴스·산업 기사)</span>
+              <b>4<small>년차</small></b>
+              <span>End-to-End SCM</span>
+              <span class="stat-sub">기획 · Demand · Supply 전 주기</span>
             </div>
             <div class="stat">
-              <b>6<small>개 법인</small></b>
-              <span>유럽 법인<br />Demand Planning</span>
+              <b>11<small>개 법인</small></b>
+              <span>글로벌 TV 수요·공급</span>
+              <span class="stat-sub">아시아 5개 · 유럽 6개 법인</span>
             </div>
             <div class="stat">
-              <b>65<small>″</small></b>
-              <span>유럽 전역<br />Supply Planning</span>
+              <b>3<small>개국 현장</small></b>
+              <span>해외 법인 · Direct Shipment</span>
+              <span class="stat-sub">이집트 · 폴란드 · 영국</span>
             </div>
             <div class="stat">
-              <b>2<small>회</small></b>
-              <span>특별 성과 보상<br />(S&amp;OP · 유럽 통합)</span>
+              <b>2<small>회 수상</small></b>
+              <span>특별 성과 보상</span>
+              <span class="stat-sub">S&amp;OP · 유럽 통합 / AX Top 30</span>
             </div>
           </div>
 
