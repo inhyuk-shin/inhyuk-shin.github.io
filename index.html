@@ -214,27 +214,27 @@
     .link:hover { color: var(--ink); border-color: var(--line-strong); }
     .link .arrow { color: var(--faint); font-size: 11px; }
 
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(24px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 8px);
-      margin: 0;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--bg);
+    .mail-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 0;
       font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 40;
+      color: var(--sub);
     }
 
-    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+    .mail-line[hidden] { display: none; }
+
+    .mail-addr {
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .mail-hint { font-size: 11px; color: var(--faint); }
 
     .portrait {
       width: 118px;
@@ -818,6 +818,9 @@
 
       .controls, .links, .no-print { display: none !important; }
 
+      .mail-line { display: flex !important; margin-top: 6px; font-size: 8.8pt; }
+      .mail-hint { display: none !important; }
+
       .cover { padding-bottom: 20px; gap: 24px; }
       .cover-name { font-size: 23pt; }
       .cover-role { font-size: 10.8pt; margin-top: 10px; }
@@ -915,9 +918,10 @@
         <nav class="links no-print" aria-label="링크">
           <a class="link" href="https://www.linkedin.com/in/%EC%9D%B8%ED%98%81-%EC%8B%A0-91367b456/" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
           <a class="link" href="https://profile.rememberapp.co.kr/" target="_blank" rel="noopener">리멤버 <span class="arrow">↗</span></a>
-          <button class="link" type="button" id="mailBtn" data-mail="tnldlsgur@gmail.com">이메일</button>
+          <button class="link" type="button" id="mailBtn" aria-expanded="false" aria-controls="mailLine">이메일</button>
           <button class="link" type="button" onclick="window.print()">PDF 저장</button>
         </nav>
+        <p class="mail-line" id="mailLine" hidden><span class="mail-addr">tnldlsgur@gmail.com</span><span class="mail-hint">길게 눌러 복사</span></p>
       </div>
       <img class="portrait" src="profile.jpg" alt="신인혁 증명사진" width="118" height="152" />
     </header>
@@ -1350,8 +1354,6 @@
 
   </main>
 
-  <p class="toast no-print" id="toast" role="status" aria-live="polite"></p>
-
   <script>
     (function () {
       var root = document.documentElement;
@@ -1389,29 +1391,24 @@
 
       paint();
 
-      // Copy the e-mail address to the clipboard (works in the app and in a browser).
+      // E-mail: reveal the address as selectable text (the app screen has no clipboard API).
       var mailBtn = document.getElementById('mailBtn');
-      var toastEl = document.getElementById('toast');
-      var toastTimer = null;
+      var mailLine = document.getElementById('mailLine');
+      var mailHint = mailLine ? mailLine.querySelector('.mail-hint') : null;
+      var mailAddr = mailLine ? mailLine.querySelector('.mail-addr') : null;
 
-      function toast(msg) {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add('on');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
-      }
-
-      if (mailBtn) {
+      if (mailBtn && mailLine) {
         mailBtn.addEventListener('click', function () {
-          var addr = mailBtn.getAttribute('data-mail');
+          var open = mailLine.hidden;
+          mailLine.hidden = !open;
+          mailBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (!open || !mailAddr) return;
+          var addr = (mailAddr.textContent || '').trim();
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(addr).then(
-              function () { toast(addr + ' 복사됨'); },
-              function () { toast(addr); }
+              function () { if (mailHint) mailHint.textContent = '복사됨'; },
+              function () {}
             );
-          } else {
-            toast(addr);
           }
         });
       }
