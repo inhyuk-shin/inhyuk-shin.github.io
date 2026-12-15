@@ -288,14 +288,110 @@
     /* Sidebar Cards */
     .edu-item {
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
     }
     .edu-item + .edu-item { margin-top: 10px; }
+
+    .edu-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .edu-academics {
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gpa-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(29, 78, 216, 0.16);
+    }
+
+    .gpa-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .gpa-score {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .gpa-score span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .course-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .course-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+    }
+
+    .course-name {
+      font-weight: 600;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .course-grade {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .course-grade.top {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
 
     .logo-box {
       width: 46px;
@@ -730,41 +826,61 @@
             </div>
 
             <div class="edu-item">
-              <div class="logo-box">
-                <img src="ku-emblem.png" alt="고려대학교 마크" />
+              <div class="edu-top">
+                <div class="logo-box">
+                  <img src="ku-emblem.png" alt="고려대학교 마크" />
+                </div>
+                <div class="edu-body">
+                  <div class="edu-school">고려대학교 대학원</div>
+                  <div class="edu-period">2020.08 ~ 2022.08 · 석사</div>
+                  <div class="edu-major">
+                    <strong>Master of Science in Business Administration</strong><br />
+                    경영학 석사 (Logistics, Service &amp; Operations Management · LSOM)
+                  </div>
+                </div>
               </div>
-              <div class="edu-body">
-                <div class="edu-school">고려대학교 대학원</div>
-                <div class="edu-period">2020.08 ~ 2022.08 · 석사</div>
-                <div class="edu-major">
-                  <strong>Master of Science in Business Administration</strong><br />
-                  경영학 석사 (Logistics, Service &amp; Operations Management · LSOM)<br />
-                  <span style="color: var(--ink-muted); font-size: 12px;">GPA 4.15 / 4.5 · 구매공급관리(A+) · 공급사슬관리(A) · 오퍼레이션스경영특수연구(A) · 서비스운영관리(A) · 경영·경제통계(A) · 경영과학및응용(B+)</span>
+              <div class="edu-academics">
+                <div class="gpa-box">
+                  <span class="gpa-label">Cumulative GPA</span>
+                  <span class="gpa-score">4.15 <span>/ 4.5</span></span>
+                </div>
+                <div class="course-title">핵심 전공 이수 과목</div>
+                <div class="course-grid">
+                  <div class="course-row"><span class="course-name">구매공급관리</span><span class="course-grade top">A+</span></div>
+                  <div class="course-row"><span class="course-name">공급사슬관리</span><span class="course-grade">A</span></div>
+                  <div class="course-row"><span class="course-name">오퍼레이션스경영특수연구</span><span class="course-grade">A</span></div>
+                  <div class="course-row"><span class="course-name">서비스운영관리</span><span class="course-grade">A</span></div>
+                  <div class="course-row"><span class="course-name">경영·경제통계</span><span class="course-grade">A</span></div>
+                  <div class="course-row"><span class="course-name">경영과학및응용</span><span class="course-grade">B+</span></div>
                 </div>
               </div>
             </div>
 
             <div class="edu-item">
-              <div class="logo-box">
-                <img src="inu-emblem.png" alt="인천대학교 마크" />
-              </div>
-              <div class="edu-body">
-                <div class="edu-school">인천대학교</div>
-                <div class="edu-period">2014.03 ~ 2020.02 · 학사</div>
-                <div class="edu-major">
-                  <strong>Bachelor of Science in Logistics · Bachelor of Arts</strong><br />
-                  물류학 학사 · 문학사 (복수전공)
+              <div class="edu-top">
+                <div class="logo-box">
+                  <img src="inu-emblem.png" alt="인천대학교 마크" />
+                </div>
+                <div class="edu-body">
+                  <div class="edu-school">인천대학교</div>
+                  <div class="edu-period">2014.03 ~ 2020.02 · 학사</div>
+                  <div class="edu-major">
+                    <strong>Bachelor of Science in Logistics · Bachelor of Arts</strong><br />
+                    물류학 학사 · 문학사 (복수전공)
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="edu-item">
-              <div class="logo-box">
-                <img src="bch-emblem.png" alt="부천고등학교 교표" />
-              </div>
-              <div class="edu-body">
-                <div class="edu-school">부천고등학교</div>
-                <div class="edu-period">2010.03 ~ 2013.02</div>
+              <div class="edu-top">
+                <div class="logo-box">
+                  <img src="bch-emblem.png" alt="부천고등학교 교표" />
+                </div>
+                <div class="edu-body">
+                  <div class="edu-school">부천고등학교</div>
+                  <div class="edu-period">2010.03 ~ 2013.02</div>
+                </div>
               </div>
             </div>
           </section>
