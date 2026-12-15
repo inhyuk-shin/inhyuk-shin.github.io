@@ -342,13 +342,6 @@
       color: var(--muted);
     }
 
-    .edu-stat {
-      font-family: "JetBrains Mono", "Pretendard", monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
     .course-toggle {
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -373,6 +366,12 @@
     .course-toggle > summary::-webkit-details-marker { display: none; }
 
     .course-toggle > summary:hover { background: var(--blue-soft); }
+
+    .course-toggle .lbl-open { display: none; }
+
+    .course-toggle[open] .lbl-open { display: inline; }
+
+    .course-toggle[open] .lbl-closed { display: none; }
 
     .course-toggle > summary:focus-visible {
       outline: 2px solid var(--blue);
@@ -901,7 +900,7 @@
                   <span class="gpa-score">4.15 <span>/ 4.5</span></span>
                 </div>
                 <details class="course-toggle">
-                  <summary><span class="course-arrow">▶</span> 핵심 이수 과목 펼쳐보기 <span class="course-count">(6과목)</span></summary>
+                  <summary><span class="course-arrow">▶</span> <span class="lbl-closed">핵심 이수 과목 펼쳐보기</span><span class="lbl-open">핵심 이수 과목</span> <span class="course-count">(6과목)</span></summary>
                   <div class="course-grid">
                     <div class="course-row"><span class="course-name">구매공급관리</span><span class="course-grade top">A+</span></div>
                     <div class="course-row"><span class="course-name">공급사슬관리</span><span class="course-grade">A</span></div>
@@ -933,9 +932,8 @@
                   <span class="gpa-label">Cumulative GPA</span>
                   <span class="gpa-score">4.04 <span>/ 4.5</span></span>
                 </div>
-                <div class="edu-stat">졸업석차 6 / 22 · 총 취득학점 138</div>
                 <details class="course-toggle">
-                  <summary><span class="course-arrow">▶</span> 물류·SCM 핵심 과목 펼쳐보기 <span class="course-count">(7과목)</span></summary>
+                  <summary><span class="course-arrow">▶</span> <span class="lbl-closed">물류·SCM 핵심 과목 펼쳐보기</span><span class="lbl-open">물류·SCM 핵심 과목</span> <span class="course-count">(7과목)</span></summary>
                   <div class="course-grid">
                     <div class="course-row"><span class="course-name">국제물류·운송기업론</span><span class="course-grade top">A+</span></div>
                     <div class="course-row"><span class="course-name">화물운송론</span><span class="course-grade top">A+</span></div>
