@@ -11,19 +11,25 @@
   </style>
 </head>
 <body>
-  <figure><figcaption>dark · org</figcaption><iframe data-theme="dark" data-target=".org" src="index.html?v=10"></iframe></figure>
-  <figure><figcaption>light · org</figcaption><iframe data-target=".org" src="index.html?v=10"></iframe></figure>
-  <figure><figcaption>dark · mid scroll</figcaption><iframe data-theme="dark" data-target=".role" data-index="1" data-offset="40" src="index.html?v=10"></iframe></figure>
-  <figure><figcaption>light · mid scroll</figcaption><iframe data-target=".role" data-index="1" data-offset="40" src="index.html?v=10"></iframe></figure>
+  <figure><figcaption>다크 · 상단</figcaption><iframe data-theme="dark" src="index.html?v=11"></iframe></figure>
+  <figure><figcaption>다크 · 경력 2×2</figcaption><iframe data-theme="dark" data-target=".stats" data-offset="150" src="index.html?v=11"></iframe></figure>
+  <figure><figcaption>다크 · LG 로고</figcaption><iframe data-theme="dark" data-target=".org" data-offset="70" src="index.html?v=11"></iframe></figure>
+  <figure><figcaption>라이트 · 경력 2×2</figcaption><iframe data-target=".stats" data-offset="150" src="index.html?v=11"></iframe></figure>
   <script>
     document.querySelectorAll('iframe').forEach(function (f) {
       f.addEventListener('load', function () {
         var d = f.contentDocument, w = f.contentWindow;
         if (!d) return;
         if (f.dataset.theme) d.documentElement.setAttribute('data-theme', f.dataset.theme);
-        var els = d.querySelectorAll(f.dataset.target || 'body');
-        var el = els[Number(f.dataset.index || 0)];
-        if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - Number(f.dataset.offset || 80));
+        var sel = f.dataset.target;
+        if (!sel) return;
+        var go = function () {
+          var el = d.querySelector(sel);
+          if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - Number(f.dataset.offset || 80));
+        };
+        go();
+        setTimeout(go, 400);
+        setTimeout(go, 1200);
       });
     });
   </script>
