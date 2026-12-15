@@ -6,169 +6,153 @@
   <title>신인혁 이력서</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #eef2f6;
       --surface: #ffffff;
-      --surface-subtle: #f0f3f7;
-      --text: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #0f4c81;
-      --accent-soft: #e8f1fa;
-      --accent-text: #0c3d68;
-      --gold-bg: #fef7e6;
-      --gold-text: #8a5300;
-      --gold-border: #f5deb3;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --navy: #0f1e36;
+      --navy-mid: #1e3252;
+      --accent: #a50034;
+      --accent-soft: #fdf2f5;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --gold-border: #fde68a;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b0f17;
-        --surface: #131924;
-        --surface-subtle: #1b2332;
-        --text: #f3f4f6;
-        --text-secondary: #cbd5e1;
-        --text-muted: #94a3b8;
-        --border: #232d3f;
-        --accent: #60a5fa;
-        --accent-soft: rgba(59, 130, 246, 0.14);
-        --accent-text: #93c5fd;
-        --gold-bg: rgba(245, 158, 11, 0.14);
-        --gold-text: #fbbf24;
-        --gold-border: rgba(245, 158, 11, 0.28);
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 12px 30px rgba(0, 0, 0, 0.25);
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-soft: #1a2234;
+        --ink: #f1f5f9;
+        --ink-sub: #cbd5e1;
+        --muted: #94a3b8;
+        --line: #243044;
+        --navy: #0b1324;
+        --navy-mid: #172542;
+        --accent: #fb7185;
+        --accent-soft: rgba(251, 113, 133, 0.14);
+        --blue: #60a5fa;
+        --blue-soft: rgba(96, 165, 250, 0.14);
+        --gold: #fbbf24;
+        --gold-soft: rgba(251, 191, 36, 0.14);
+        --gold-border: rgba(251, 191, 36, 0.35);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       }
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
-      font-family: var(--sans);
+      padding: 0;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      padding: 20px 16px calc(56px + env(safe-area-inset-bottom));
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
+    .page-wrap {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px calc(32px + env(safe-area-inset-bottom));
     }
 
-    /* Header */
-    .hero {
+    .resume-sheet {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: var(--shadow);
-      position: relative;
+      border-radius: 18px;
       overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #0f4c81 0%, #2563eb 60%, #38bdf8 100%);
+    /* Executive Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 28px 32px 24px;
     }
 
     .hero-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     .hero-identity {
       display: flex;
       align-items: center;
       gap: 20px;
-      flex: 1;
-      min-width: 260px;
+      min-width: 0;
     }
 
-    .profile-photo {
-      width: 96px;
-      height: 120px;
-      border-radius: 14px;
+    .avatar {
+      width: 92px;
+      height: 112px;
+      border-radius: 12px;
       object-fit: cover;
       object-position: center top;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
-      background: var(--surface-subtle);
+      background: #fff;
     }
 
-    @media (max-width: 520px) {
-      .hero-identity {
-        gap: 14px;
-      }
-      .profile-photo {
-        width: 78px;
-        height: 98px;
-        border-radius: 12px;
-      }
+    .hero-text { min-width: 0; }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .kicker {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-text);
-      background: var(--accent-soft);
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
+    .name-ko {
       margin: 0;
-      font-size: clamp(26px, 4vw, 34px);
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.2;
     }
 
-    .role-line {
-      margin: 6px 0 0;
+    .name-en {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+    }
+
+    .role-title {
+      margin: 4px 0 10px;
       font-size: 16px;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: #93c5fd;
     }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 14px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    .meta-item {
+    .affiliation-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .affiliation-pill img {
+      height: 15px;
+      width: auto;
+      display: block;
     }
 
     .hero-actions {
@@ -177,789 +161,882 @@
       flex-wrap: wrap;
     }
 
-    .btn-outline {
+    .btn-ghost {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
       padding: 8px 13px;
-      border-radius: 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      gap: 5px;
+      transition: background 0.15s ease;
     }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
 
-    .btn-outline:hover {
-      border-color: var(--accent);
-    }
-
-    .stats-grid {
+    .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
       margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .stat-box {
-      background: var(--surface-subtle);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 13px;
     }
 
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
+    .kpi-val {
+      font-family: "Barlow Condensed", "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
     }
 
-    .stat-value {
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 3px;
-      color: var(--text);
+    .kpi-label {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
     }
 
-    /* Sticky Nav */
-    .nav-wrap {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      margin: 16px 0;
-    }
-
-    .nav-bar {
+    /* Sticky Quick Nav */
+    .quick-nav {
       display: flex;
       gap: 6px;
+      padding: 10px 28px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
       overflow-x: auto;
-      padding: 6px;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
       scrollbar-width: none;
     }
+    .quick-nav::-webkit-scrollbar { display: none; }
 
-    .nav-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-pill {
-      flex: 0 0 auto;
+    .quick-nav a {
       text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 13px;
+      color: var(--ink-sub);
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 9px;
-      transition: background 0.15s ease, color 0.15s ease;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
-
-    .nav-pill:hover,
-    .nav-pill.active {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    /* Sections */
-    .section {
+    .quick-nav a:hover {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 68px;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
-    .section-head {
+    /* 2-Column Body Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--surface-soft);
+      border-right: 1px solid var(--line);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .main-col {
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
     }
 
-    .section-title {
+    .sec-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .sec-en {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Sidebar Cards */
+    .edu-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .edu-item + .edu-item { margin-top: 10px; }
+
+    .logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      padding: 5px;
+      flex-shrink: 0;
     }
 
-    .section-sub {
-      font-family: var(--mono);
+    .logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-monogram {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .edu-body { min-width: 0; flex: 1; }
+    .edu-school {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .edu-period {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .edu-major {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .thesis-btn {
+      margin-top: 8px;
+      appearance: none;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .thesis-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--ink-sub);
+      line-height: 1.55;
     }
+    .thesis-panel.open { display: block; }
 
-    .summary-text {
-      margin: 0;
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.75;
-    }
-
-    /* Career Header */
-    .company-bar {
+    .tag-cloud {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      background: var(--surface-subtle);
-      padding: 14px 16px;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-sub);
+    }
+
+    .skill-tag.primary {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .cert-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .lang-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .award-item {
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 9px;
+    }
+    .award-item + .award-item { margin-top: 9px; }
+
+    .award-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .award-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .award-link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Main Column */
+    .summary-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      margin-bottom: 18px;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--ink-sub);
+      line-height: 1.7;
+    }
+
+    .company-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .company-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .company-logo-box {
+      width: 68px;
+      height: 36px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      flex-shrink: 0;
+    }
+
+    .company-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .company-name {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
+      color: var(--ink);
     }
 
-    .company-dept {
-      font-size: 14px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-left: 6px;
-    }
-
-    .company-period {
-      font-family: var(--mono);
+    .company-meta {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--accent-text);
+      color: var(--ink-sub);
     }
 
-    /* Highlights box */
-    .highlight-list {
-      margin: 0 0 22px;
-      padding: 16px 18px;
-      background: var(--accent-soft);
-      border-radius: 12px;
-      list-style: none;
+    .period-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .highlight-list li {
+    .highlights-box {
+      margin: 0 0 20px;
+      padding: 12px 16px 12px 30px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+    .highlights-box li + li { margin-top: 5px; }
+
+    /* Timeline */
+    .timeline {
       position: relative;
-      padding-left: 16px;
-      font-size: 14px;
-      color: var(--text);
-      margin-bottom: 6px;
+      padding-left: 20px;
+      border-left: 2px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .highlight-list li:last-child {
-      margin-bottom: 0;
-    }
+    .tl-stage { position: relative; }
 
-    .highlight-list li::before {
-      content: "•";
+    .tl-dot {
       position: absolute;
-      left: 0;
-      color: var(--accent);
+      left: -27px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--line);
+    }
+
+    .tl-stage-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tl-stage-title {
+      margin: 0;
+      font-size: 15px;
       font-weight: 800;
+      color: var(--ink);
     }
 
-    /* Duty blocks */
-    .duty-group {
-      margin-bottom: 22px;
+    .tl-period {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    .duty-group:last-child {
-      margin-bottom: 0;
+    .duty-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+    .duty-card + .duty-card { margin-top: 10px; }
+
+    .duty-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
     }
 
     .duty-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      color: var(--text);
-    }
-
-    .period-tag {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-subtle);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .sub-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      margin-bottom: 10px;
-      background: var(--surface);
-    }
-
-    .sub-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .sub-card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .sub-card-title {
-      font-size: 14.5px;
-      font-weight: 700;
       margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .badge-gold {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--gold-text);
-      background: var(--gold-bg);
+      color: var(--gold);
+      background: var(--gold-soft);
       border: 1px solid var(--gold-border);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .badge-blue {
-      font-size: 11.5px;
+    .badge-date {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--accent-text);
-      background: var(--accent-soft);
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .bullet-list {
       margin: 0;
-      padding-left: 18px;
-      font-size: 13.8px;
-      color: var(--text-secondary);
-    }
-
-    .bullet-list li {
-      margin-bottom: 4px;
-    }
-
-    .bullet-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Two-column grid for Skills / Certs / Languages */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .chip {
+      padding-left: 17px;
       font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text);
-      border: 1px solid var(--border);
+      color: var(--ink-sub);
     }
+    .bullet-list li + li { margin-top: 4px; }
 
-    .chip.primary {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border-color: transparent;
+    .project-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 17px;
     }
-
-    /* Education */
-    .edu-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .edu-item:first-child {
-      padding-top: 0;
-    }
-
-    .edu-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .edu-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .edu-school {
-      font-size: 15.5px;
-      font-weight: 700;
-    }
-
-    .edu-major {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .thesis-toggle {
-      margin-top: 10px;
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--accent-text);
-      font-family: var(--sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .thesis-box {
-      display: none;
-      margin-top: 10px;
-      padding: 13px 15px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .thesis-box.open {
-      display: block;
-    }
-
-    /* Awards & Links */
-    .award-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    .award-item:first-child {
-      padding-top: 0;
-    }
-
-    .award-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .award-title {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .award-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .ext-link {
-      color: var(--accent-text);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .ext-link:hover {
-      text-decoration: underline;
-    }
+    .project-card + .project-card { margin-top: 12px; }
 
     .footer {
       text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 24px;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--surface-soft);
     }
 
-    @media (max-width: 600px) {
-      .hero,
-      .section {
-        padding: 20px 16px;
-      }
+    @media (max-width: 860px) {
+      .page-wrap { margin: 0; padding: 0 0 calc(28px + env(safe-area-inset-bottom)); }
+      .resume-sheet { border-radius: 0; border-left: none; border-right: none; }
+      .hero { padding: 22px 18px 18px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-nav { padding: 10px 16px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 18px; }
+      .main-col { padding: 22px 18px; }
     }
 
     @media print {
-      body {
-        background: #ffffff;
-        color: #111827;
-        padding: 0;
-      }
-      .nav-wrap,
-      .hero-actions,
-      .thesis-toggle {
-        display: none !important;
-      }
-      .thesis-box {
-        display: block !important;
-      }
-      .hero,
-      .section {
-        box-shadow: none;
-        border: 1px solid #d1d5db;
-        break-inside: avoid;
-      }
+      body { background: #ffffff; }
+      .page-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .resume-sheet { box-shadow: none; border: none; border-radius: 0; }
+      .hero-actions, .quick-nav, .thesis-btn { display: none !important; }
+      .thesis-panel { display: block !important; }
+      .content-grid { grid-template-columns: 270px minmax(0, 1fr); }
+      .duty-card, .project-card, .edu-item, .award-item { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-top">
-        <div class="hero-identity">
-          <img class="profile-photo" src="profile.jpg" alt="신인혁 프로필 사진" />
-          <div>
-            <span class="kicker">CURRICULUM VITAE · SCM</span>
-            <h1>신인혁</h1>
-            <p class="role-line">Global TV SCM Demand &amp; Supply Planner · LG전자 MS본부 TV SCM팀 선임</p>
-            <div class="meta-row">
-              <span class="meta-item">경력 4년차 (2023.06 ~ 재직 중)</span>
-              <span class="meta-item">· 서울특별시 영등포구</span>
-              <span class="meta-item">· 고려대학교 경영학 석사 (LSOM: Logistics, Service &amp; Operations Management)</span>
+  <div class="page-wrap">
+    <div class="resume-sheet">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="hero-top">
+          <div class="hero-identity">
+            <img class="avatar" src="profile.jpg" alt="신인혁 증명사진" />
+            <div class="hero-text">
+              <div class="name-row">
+                <h1 class="name-ko">신인혁</h1>
+                <span class="name-en">INHYEOK SHIN</span>
+              </div>
+              <p class="role-title">Global TV SCM Demand &amp; Supply Planner</p>
+              <div class="affiliation-pill">
+                <img src="lg-logo.svg" alt="LG Electronics" />
+                <span>MS본부 TV SCM팀 · 선임</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="hero-actions">
-          <button class="btn-outline" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
-        </div>
-      </div>
 
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">전문 영역</div>
-          <div class="stat-value">S&amp;OP · Demand &amp; Supply</div>
+          <div class="hero-actions">
+            <button class="btn-ghost" onclick="window.print()">🖨️ PDF 저장</button>
+            <a class="btn-ghost" href="https://www.linkedin.com/in/%EC%9D%B8%ED%98%81-%EC%8B%A0-91367b456/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">담당 권역</div>
-          <div class="stat-value">아시아 5개국 · 유럽 6개국</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">성과 인정</div>
-          <div class="stat-value">특별 성과 보상 3회 수여</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">혁신 프로젝트</div>
-          <div class="stat-value">AX 해커톤 Top 30 (기획 PO)</div>
-        </div>
-      </div>
-    </header>
 
-    <div class="nav-wrap">
-      <nav class="nav-bar" aria-label="이력서 섹션">
-        <a class="nav-pill" href="#summary">소개</a>
-        <a class="nav-pill" href="#career">경력</a>
-        <a class="nav-pill" href="#projects">프로젝트</a>
-        <a class="nav-pill" href="#skills">스킬·자격</a>
-        <a class="nav-pill" href="#education">학력</a>
-        <a class="nav-pill" href="#awards">수상·기타</a>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-val">4년차</div>
+            <div class="kpi-label">2023.06 ~ 현재 · LG전자 TV SCM</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">11개국</div>
+            <div class="kpi-label">아시아 5개국 + 유럽 6개국 D&amp;S</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">2회 수여</div>
+            <div class="kpi-label">MS본부 특별 성과 보상</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">Top 30</div>
+            <div class="kpi-label">사내 AX 해커톤 PO · JB 대표</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- QUICK NAV -->
+      <nav class="quick-nav" aria-label="이력서 섹션">
+        <a href="#summary">소개</a>
+        <a href="#experience">경력</a>
+        <a href="#projects">프로젝트 · 해외지원</a>
+        <a href="#education">학력</a>
+        <a href="#skills">스킬 · 자격증</a>
+        <a href="#awards">수상 · 이력</a>
       </nav>
+
+      <!-- 2-COLUMN BODY -->
+      <div class="content-grid">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+          <section id="education">
+            <div class="sec-head">
+              <h2 class="sec-title">학력</h2>
+              <span class="sec-en">EDUCATION</span>
+            </div>
+
+            <div class="edu-item">
+              <div class="logo-box">
+                <img src="ku-logo.png" alt="고려대학교 로고" />
+              </div>
+              <div class="edu-body">
+                <div class="edu-school">고려대학교 대학원</div>
+                <div class="edu-period">2020.03 ~ 2022.08 · 석사</div>
+                <div class="edu-major">
+                  경영학 (Logistics, Service &amp; Operations Management · LSOM)
+                </div>
+                <button class="thesis-btn" type="button" onclick="toggleThesis(this)">석사학위 논문 보기</button>
+                <div id="thesis-panel" class="thesis-panel">
+                  <strong>Supply Shortage Response Strategies under COVID-19: Case Study of Global Automakers</strong><br />
+                  글로벌 완성차 5개사(Toyota, Volkswagen, GM, Hyundai Motor, Ford) 기사 773건을 귀납적 사례연구로 분석해 13가지 공급망 위기 대응 전략과 Event/Response Time 전개 패턴을 도출했습니다.
+                </div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="logo-box">
+                <img src="inu-logo.svg" alt="인천대학교 로고" />
+              </div>
+              <div class="edu-body">
+                <div class="edu-school">인천대학교</div>
+                <div class="edu-period">2014.03 ~ 2020.02 · 학사</div>
+                <div class="edu-major">물류학 학사 · 문학사 (복수전공)</div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="logo-box">
+                <span class="logo-monogram">부천고</span>
+              </div>
+              <div class="edu-body">
+                <div class="edu-school">부천고등학교</div>
+                <div class="edu-period">2010.03 ~ 2013.02</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="skills">
+            <div class="sec-head">
+              <h2 class="sec-title">전문 분야 · 스킬</h2>
+              <span class="sec-en">SKILLS</span>
+            </div>
+            <div class="tag-cloud">
+              <span class="skill-tag primary">Demand Planning</span>
+              <span class="skill-tag primary">Supply Planning</span>
+              <span class="skill-tag primary">S&amp;OP</span>
+              <span class="skill-tag primary">SCM</span>
+              <span class="skill-tag">공급망관리</span>
+              <span class="skill-tag">수요예측</span>
+              <span class="skill-tag">공급계획</span>
+              <span class="skill-tag">생산계획</span>
+              <span class="skill-tag">물류기획</span>
+              <span class="skill-tag">재고관리</span>
+              <span class="skill-tag">자재관리</span>
+              <span class="skill-tag">프로세스개선</span>
+              <span class="skill-tag">기획</span>
+            </div>
+          </section>
+
+          <section>
+            <div class="sec-head">
+              <h2 class="sec-title">자격증 · 외국어</h2>
+              <span class="sec-en">CERTIFICATES</span>
+            </div>
+            <div class="cert-list">
+              <div class="cert-chip">물류관리사</div>
+              <div class="cert-chip">유통관리사 2급</div>
+              <div class="cert-chip">ERP 물류 1급</div>
+              <div class="cert-chip">ERP 생산 1급</div>
+            </div>
+            <div class="lang-note">
+              <strong>외국어</strong> · 영어 (일상 회화 가능 · 글로벌 법인/거래선 실무 협업)
+            </div>
+          </section>
+
+          <section id="awards">
+            <div class="sec-head">
+              <h2 class="sec-title">수상 및 기타 이력</h2>
+              <span class="sec-en">AWARDS</span>
+            </div>
+
+            <div class="award-item">
+              <div class="award-title">LG전자 MS본부 특별 성과 보상 2회 수여</div>
+              <div class="award-sub">S&amp;OP 운영 프로세스 개선 · 유럽 Demand/Supply 통합 운영</div>
+            </div>
+
+            <div class="award-item">
+              <div class="award-title">MS Operation 그룹 주니어보드 대표 활동</div>
+              <div class="award-sub">2025 SCM담당 JB → 2026 그룹 대표 JB · 우수 활동 및 특별 성과 보상</div>
+            </div>
+
+            <div class="award-item">
+              <div class="award-title">사내 AX 해커톤 「SP On-time Operation」 Top 30</div>
+              <div class="award-sub">기획 PO · 2026.09 ~ 2026.11</div>
+            </div>
+
+            <div class="award-item">
+              <div class="award-title">제7회 ULS 창의성 공모전 우수상</div>
+              <div class="award-sub">한국파렛트풀·한국파렛트컨테이너협회 · 친환경 랩핑 제안 (2020.11)</div>
+              <a class="award-link" href="https://ksg.co.kr/news/main_newsView.jsp?pNum=128411" target="_blank" rel="noopener">관련 기사 보기 (코리아쉬핑가제트) ↗</a>
+            </div>
+          </section>
+        </aside>
+
+        <!-- RIGHT MAIN COLUMN -->
+        <main class="main-col">
+
+          <section id="summary">
+            <div class="sec-head">
+              <h2 class="sec-title">소개</h2>
+              <span class="sec-en">EXECUTIVE SUMMARY</span>
+            </div>
+            <div class="summary-card">
+              LG전자 MS본부 TV SCM팀에서 글로벌 TV Demand &amp; Supply Planning을 담당하고 있습니다. SCM 기획(S&amp;OP 운영 프로세스 개선, 글로벌 DM/SA Gap 분석 및 유통재고 KPI 관리)에서 출발해 아시아 5개 법인 TV Demand Planning, 유럽 6개 법인 Demand Planning 및 유럽 전 지역 65인치 TV Supply Planning으로 역량을 넓혀 왔습니다. S&amp;OP 고도화와 유럽 Demand/Supply 통합 운영 성과를 인정받아 특별 성과 보상을 2회 수여받았으며, 이집트·폴란드 생산법인 현지 출장 지원과 영국 주요 거래선 Direct Shipment 운영까지 현장 실행을 경험했습니다. 또한 사내 AX 해커톤 Top 30 본선 진출(Supply Planning 자동화 기획 PO)과 MS Operation 그룹 주니어보드 대표 활동을 수행했습니다.
+            </div>
+          </section>
+
+          <section id="experience">
+            <div class="sec-head">
+              <h2 class="sec-title">경력</h2>
+              <span class="sec-en">EXPERIENCE</span>
+            </div>
+
+            <div class="company-banner">
+              <div class="company-left">
+                <div class="company-logo-box">
+                  <img src="lg-logo.svg" alt="LG Electronics" />
+                </div>
+                <div>
+                  <div class="company-name">엘지전자(주)</div>
+                  <div class="company-meta">MS본부 TV SCM팀 · 선임 (Global TV SCM Demand &amp; Supply Planner)</div>
+                </div>
+              </div>
+              <span class="period-pill">2023.06 ~ 현재 (3년 7개월)</span>
+            </div>
+
+            <ul class="highlights-box">
+              <li>SCM 기획(2023.06 ~ 2025.01) → 아시아 TV Demand Planning(2025.01 ~ 2026.06) → 유럽 TV Demand &amp; 65인치 Supply Planning(2026.06 ~ 현재)</li>
+              <li>SCM 기획부터 글로벌 Demand Planning 및 Supply Planning까지 End-to-End SCM 업무 경험 보유</li>
+              <li>S&amp;OP 운영 프로세스 개선 및 유럽 Demand/Supply 통합 운영 우수 성과를 인정받아 <strong>특별 성과 보상 2회 수여</strong></li>
+              <li>글로벌 자재·모듈 Shortage 대응, 성수기 생산법인 현지 지원 및 영국 주요 거래선(Currys, John Lewis) Direct Shipment 운영</li>
+            </ul>
+
+            <div class="timeline">
+              <!-- Stage 1 -->
+              <div class="tl-stage">
+                <span class="tl-dot"></span>
+                <div class="tl-stage-head">
+                  <h3 class="tl-stage-title">1. MS본부 SCM 기획 및 운영 지표 관리</h3>
+                  <span class="tl-period">2023.06 ~ 2025.01</span>
+                </div>
+                <div class="duty-card">
+                  <div class="duty-head">
+                    <h4 class="duty-title">① 글로벌 유통재고 및 SCM 핵심 지표 관리</h4>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>글로벌 유통재고(Channel Inventory) 정기 모니터링 및 적정 재고 수준 관리</li>
+                    <li>SCM 핵심 운영 지표(KPI) 분석을 통한 재고 건전성 점검 및 운영 효율화 과제 수행</li>
+                  </ul>
+                </div>
+                <div class="duty-card">
+                  <div class="duty-head">
+                    <h4 class="duty-title">② 글로벌 DM/SA Gap 분석 및 S&amp;OP 운영 프로세스 개선</h4>
+                    <span class="badge-gold">특별 성과 보상 수여</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>기존 S&amp;OP 운영 체계 및 DM/SA 점검 템플릿 고도화를 주도하여 경영진 의사결정 효율성 제고</li>
+                    <li>Demand Management(DM)와 Sales Plan/Supply Allocation(SA) 간 Gap 분석 및 수급 불균형 리스크 모니터링</li>
+                    <li>주요 수급 이슈 분석, S&amp;OP 회의 운영 지원 및 경영진 보고·의사결정 지원 자료 작성</li>
+                    <li>글로벌 법인별 수요·공급 계획의 정합성 점검을 통한 수급 관리 체계 개선</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Stage 2 -->
+              <div class="tl-stage">
+                <span class="tl-dot"></span>
+                <div class="tl-stage-head">
+                  <h3 class="tl-stage-title">2. Demand Side Management (수요 예측 및 관리)</h3>
+                  <span class="tl-period">2025.01 ~ 현재</span>
+                </div>
+                <div class="duty-card">
+                  <div class="duty-head">
+                    <h4 class="duty-title">① 아시아 권역 TV Demand Planning</h4>
+                    <span class="badge-date">2025.01 ~ 2026.06</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>베트남, 태국, 홍콩, 대만, 중국 등 아시아 5개 법인 TV 전 제품군 Demand Planning 담당</li>
+                    <li>Sell-out 트렌드 및 유통재고(Channel Inventory) 분석 기반 국가별 수요 변동 모니터링 및 적기 DM 입력 가이드</li>
+                    <li>법인별 판매 계획 Gap 분석과 Forecast Accuracy 개선 지원을 통한 선제적 수급 리스크 관리</li>
+                  </ul>
+                </div>
+                <div class="duty-card">
+                  <div class="duty-head">
+                    <h4 class="duty-title">② 유럽 권역 주요 법인 TV Demand Planning</h4>
+                    <span class="badge-date">2026.06 ~ 현재</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>포르투갈, 이탈리아, 스웨덴, 폴란드, 헝가리, 루마니아 등 유럽 6개 법인 TV Demand Planning 담당</li>
+                    <li>국가별 시장 특성·판매 시나리오·Sell-out 추이 및 유통재고를 반영한 주차별 수요 예측 및 DM 관리</li>
+                    <li>국가별 Demand 변화에 따른 Supply 연계 및 수급 밸런싱 수행</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Stage 3 -->
+              <div class="tl-stage">
+                <span class="tl-dot"></span>
+                <div class="tl-stage-head">
+                  <h3 class="tl-stage-title">3. Supply Side Management &amp; Risk Optimization</h3>
+                  <span class="tl-period">2026.06 ~ 현재</span>
+                </div>
+                <div class="duty-card">
+                  <div class="duty-head">
+                    <h4 class="duty-title">① 유럽 전 지역 65인치 TV Supply Planning</h4>
+                    <span class="badge-gold">특별 성과 보상 수여</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>유럽 전역 65인치 핵심 TV 제품군 Demand/Supply 통합 운영 및 Supply Plan 수립</li>
+                    <li>주차별 판매 계획, 생산 능력(Capacity), 물류 제약 요소를 종합적으로 고려한 최적 공급안 도출</li>
+                    <li>Demand 변화에 따른 공급 계획 조정 및 생산·출하 연계 관리를 통한 수급 안정화</li>
+                  </ul>
+                </div>
+                <div class="duty-card">
+                  <div class="duty-head">
+                    <h4 class="duty-title">② 자재·모듈 수급 리스크 대응</h4>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>자재 및 모듈 수급 이슈 발생 시 생산·구매·영업 등 유관부서 협업을 통한 이슈 조율 및 대응 방향 수립</li>
+                    <li>납기 및 공급 일정 조정을 통한 생산·공급 차질 최소화 및 후속 대응 현황 모니터링</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="projects">
+            <div class="sec-head">
+              <h2 class="sec-title">특이 경력 및 프로젝트</h2>
+              <span class="sec-en">PROJECTS &amp; TF</span>
+            </div>
+
+            <div class="project-card">
+              <div class="duty-head">
+                <h3 class="duty-title">1. 사내 AX 해커톤 참가: 「SP On-time Operation」</h3>
+                <span class="badge-gold">Top 30 본선 · 기획 PO</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>프로젝트 (2026.09 ~ 2026.11)</strong>: 수작업 중심 Supply Planning 프로세스 개선을 위한 AI·자동화 시스템 기획</li>
+                <li>기존 업무 비효율 요소 도출, 현업 요구사항 정의 및 팀원 협업을 통한 시스템 구현 방향·운영 프로세스 구체화</li>
+                <li>공급 계획 자동화 및 업무 리드타임 단축 가능성을 인정받아 사내 AX 해커톤 Top 30 본선 진출</li>
+              </ul>
+            </div>
+
+            <div class="project-card">
+              <div class="duty-head">
+                <h3 class="duty-title">2. 해외 생산법인 현지 SCM 지원 및 영국 Direct Shipment 운영</h3>
+                <span class="badge-date">2026.09 ~ 2026.11</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>이집트 생산법인 현지 SCM 교육 (2026.09 ~ 2026.10)</strong>: 현지 담당자 대상 PSI 운영 체계(생산·판매·재고 연계), PO 관리 및 납기 모니터링 기준 교육</li>
+                <li><strong>폴란드 생산법인 성수기 출장 지원 (2026.10 ~ 2026.11)</strong>: 성수기 물류 병목 방지를 위한 주 단위 PSI 계획-실적 Gap 모니터링, 원인 분석 및 Recovery Plan 수립·실행</li>
+                <li><strong>영국 주요 거래선 Direct Shipment (2026.10 ~ 2026.11)</strong>: Currys·John Lewis 대상 일일 출하 스케줄 관리 및 성수기 선복·트럭 제약 상황 우선 선적 조율로 OTD 달성 지원</li>
+              </ul>
+            </div>
+
+            <div class="project-card">
+              <div class="duty-head">
+                <h3 class="duty-title">3. MS Operation 그룹 주니어보드 (Junior Board) 활동</h3>
+                <span class="badge-gold">우수 활동 · 특별 성과 보상</span>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>활동 이력 (2025.01 ~ 2026.12)</strong>: 2025년 MS SCM담당 JB → 2026년 MS Operation 그룹 대표 JB</li>
+                <li>MS Operation 그룹 구성원·경영진 간 Open Communication 프로그램 및 VOE(Voice of Employee) 피드백 채널 운영</li>
+                <li>구성원 가족 초청 행사 및 해외 법인 현지 교류·ES(Employee Satisfaction) 향상 활동 기획·지원</li>
+              </ul>
+            </div>
+          </section>
+
+        </main>
+      </div>
+
+      <footer class="footer">
+        신인혁 (Inhyeok Shin) · Global TV SCM Demand &amp; Supply Planner · Last updated 2026.12.15
+      </footer>
+
     </div>
-
-    <section id="summary" class="section">
-      <div class="section-head">
-        <h2 class="section-title">소개</h2>
-        <span class="section-sub">PROFILE</span>
-      </div>
-      <p class="summary-text">
-        LG전자 MS본부 TV SCM팀에서 글로벌 TV Demand &amp; Supply Planning을 담당하고 있습니다. SCM 기획(S&amp;OP 운영 프로세스 개선, 글로벌 DM/SA Gap 분석 및 유통재고 KPI 관리)에서 출발해 아시아 5개 법인 TV Demand Planning, 유럽 6개 법인 Demand Planning 및 유럽 전 지역 65인치 TV Supply Planning으로 역량을 넓혀 왔습니다. S&amp;OP 고도화와 유럽 Demand/Supply 통합 운영 성과를 인정받아 특별 성과 보상을 2회 수여받았으며, 이집트·폴란드 생산법인 현지 출장 지원과 영국 주요 거래선 Direct Shipment 운영까지 현장 실행을 경험했습니다. 또한 사내 AX 해커톤 Top 30 본선 진출(Supply Planning 자동화 기획 PO)과 MS Operation 그룹 주니어보드 대표 활동을 수행했습니다.
-      </p>
-    </section>
-
-    <section id="career" class="section">
-      <div class="section-head">
-        <h2 class="section-title">경력</h2>
-        <span class="section-sub">EXPERIENCE</span>
-      </div>
-
-      <div class="company-bar">
-        <div>
-          <span class="company-name">엘지전자(주)</span>
-          <span class="company-dept">TV SCM팀 · 선임</span>
-        </div>
-        <span class="company-period">2023.06 ~ 현재 재직 중 (3년 7개월)</span>
-      </div>
-
-      <ul class="highlight-list">
-        <li>SCM 기획(2023.06 ~ 2025.01) → 아시아 TV Demand Planning(2025.01 ~ 2026.06) → 유럽 TV Demand &amp; 65인치 Supply Planning(2026.06 ~ 현재)</li>
-        <li>SCM 기획부터 글로벌 Demand Planning 및 Supply Planning까지 End-to-End SCM 업무 경험 보유</li>
-        <li>S&amp;OP 운영 프로세스 개선 및 유럽 Demand/Supply 통합 운영 우수 성과를 인정받아 특별 성과 보상 2회 수여</li>
-        <li>글로벌 자재·모듈 Shortage 대응, 성수기 생산법인 현지 지원 및 영국 주요 거래선(Currys, John Lewis) Direct Shipment 운영 경험</li>
-        <li>사내 AX 해커톤 Top 30 진출 (기획 PO) 및 MS Operation 그룹 주니어보드 대표 활동 (우수 활동 선정 및 특별 성과 보상 수여)</li>
-      </ul>
-
-      <div class="duty-group">
-        <h3 class="duty-title">
-          <span>1. MS본부 SCM 기획 및 운영 지표 관리</span>
-          <span class="period-tag">2023.06 ~ 2025.01</span>
-        </h3>
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h4 class="sub-card-title">① 글로벌 유통재고 및 SCM 핵심 지표 관리</h4>
-          </div>
-          <ul class="bullet-list">
-            <li>글로벌 유통재고(Channel Inventory) 정기 모니터링 및 적정 재고 수준 관리</li>
-            <li>SCM 핵심 운영 지표(KPI) 분석을 통한 재고 건전성 점검 및 운영 효율화 과제 수행</li>
-          </ul>
-        </div>
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h4 class="sub-card-title">② 글로벌 DM/SA Gap 분석 및 S&amp;OP 운영 프로세스 개선</h4>
-            <span class="badge-gold">특별 성과 보상 수여</span>
-          </div>
-          <ul class="bullet-list">
-            <li>기존 S&amp;OP 운영 체계 및 DM/SA 점검 템플릿 고도화를 주도하여 경영진 의사결정 효율성 제고</li>
-            <li>Demand Management(DM)와 Sales Plan/Supply Allocation(SA) 간 Gap 분석 및 수급 불균형 리스크 모니터링</li>
-            <li>주요 수급 이슈 분석 및 S&amp;OP 회의 운영 지원, 경영진 보고 및 의사결정 지원 자료 작성</li>
-            <li>글로벌 법인별 수요·공급 계획의 정합성 점검을 통한 수급 관리 체계 개선</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="duty-group">
-        <h3 class="duty-title">
-          <span>2. Demand Side Management (수요 예측 및 관리)</span>
-          <span class="period-tag">2025.01 ~ 현재</span>
-        </h3>
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h4 class="sub-card-title">① 아시아 권역 TV Demand Planning</h4>
-            <span class="badge-blue">2025.01 ~ 2026.06</span>
-          </div>
-          <ul class="bullet-list">
-            <li>베트남, 태국, 홍콩, 대만, 중국 등 아시아 5개 법인 TV 전 제품군 Demand Planning 담당</li>
-            <li>Sell-out 트렌드 및 유통재고(Channel Inventory) 분석 기반 국가별 수요 변동 모니터링 및 적기 DM 입력 가이드</li>
-            <li>법인별 판매 계획 Gap 분석과 Forecast Accuracy 개선 지원을 통한 선제적 수급 리스크 관리</li>
-          </ul>
-        </div>
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h4 class="sub-card-title">② 유럽 권역 주요 법인 TV Demand Planning</h4>
-            <span class="badge-blue">2026.06 ~ 현재</span>
-          </div>
-          <ul class="bullet-list">
-            <li>포르투갈, 이탈리아, 스웨덴, 폴란드, 헝가리, 루마니아 등 유럽 6개 법인 TV Demand Planning 담당</li>
-            <li>국가별 시장 특성·판매 시나리오·Sell-out 추이 및 유통재고를 반영한 주차별 수요 예측 및 DM 관리</li>
-            <li>국가별 Demand 변화에 따른 Supply 연계 및 수급 밸런싱 수행</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="duty-group">
-        <h3 class="duty-title">
-          <span>3. Supply Side Management &amp; Risk Optimization</span>
-          <span class="period-tag">2026.06 ~ 현재</span>
-        </h3>
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h4 class="sub-card-title">① 유럽 전 지역 65인치 TV Supply Planning</h4>
-            <span class="badge-gold">특별 성과 보상 수여</span>
-          </div>
-          <ul class="bullet-list">
-            <li>유럽 전역 65인치 핵심 TV 제품군 Demand/Supply 통합 운영 및 Supply Plan 수립</li>
-            <li>주차별 판매 계획, 생산 능력(Capacity), 물류 제약 요소를 종합적으로 고려한 최적 공급안 도출</li>
-            <li>Demand 변화에 따른 공급 계획 조정 및 생산·출하 연계 관리를 통한 수급 안정화</li>
-          </ul>
-        </div>
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h4 class="sub-card-title">② 자재·모듈 수급 리스크 대응</h4>
-          </div>
-          <ul class="bullet-list">
-            <li>자재 및 모듈 수급 이슈 발생 시 생산·구매·영업 등 유관부서 협업을 통한 이슈 조율 및 대응 방향 수립</li>
-            <li>납기 및 공급 일정 조정을 통한 생산·공급 차질 최소화 및 후속 대응 현황 모니터링</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-head">
-        <h2 class="section-title">특이 경력 및 프로젝트</h2>
-        <span class="section-sub">PROJECTS &amp; TF</span>
-      </div>
-
-      <div class="sub-card">
-        <div class="sub-card-head">
-          <h3 class="sub-card-title">1. 사내 AX 해커톤 참가: 「SP On-time Operation」</h3>
-          <span class="badge-blue">2026.09 ~ 2026.11</span>
-          <span class="badge-gold">Top 30 본선 진출</span>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>역할</strong> 기획 담당자 (Product Owner) · 수작업 중심의 Supply Planning 개선 AI·자동화 시스템 기획</li>
-          <li>기존 Supply Planning 업무 프로세스 분석 및 비효율 요소 도출, 현업 요구사항 정의 및 자동화 기능 기획</li>
-          <li>팀원과의 협업을 통한 시스템 구현 방향 및 운영 프로세스 구체화로 공급 계획 자동화·리드타임 단축 가능성 인정</li>
-        </ul>
-      </div>
-
-      <div class="sub-card">
-        <div class="sub-card-head">
-          <h3 class="sub-card-title">2. 해외 생산법인 현지 SCM 지원 및 영국 Direct Shipment 운영</h3>
-          <span class="badge-blue">2026.09 ~ 2026.11</span>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>이집트 생산법인 현지 SCM 교육 (2026.09 ~ 2026.10)</strong>: 현지 담당자 대상 PSI 운영 체계, 생산·판매·재고 연계 관리 및 PO·납기 모니터링 프로세스 교육</li>
-          <li><strong>폴란드 생산법인 성수기 출장 지원 (2026.10 ~ 2026.11)</strong>: 성수기 물류 병목 방지를 위한 주 단위 PSI 계획-실적 Gap 모니터링, 원인 분석 및 Recovery Plan 수립·실행</li>
-          <li><strong>영국 주요 거래선 Direct Shipment (2026.10 ~ 2026.11)</strong>: Currys·John Lewis 대상 일일 출하 스케줄 관리, 선복·트럭 제약 상황 우선 선적 조율로 OTD 달성 지원</li>
-        </ul>
-      </div>
-
-      <div class="sub-card">
-        <div class="sub-card-head">
-          <h3 class="sub-card-title">3. MS Operation 그룹 주니어보드 (Junior Board) 활동</h3>
-          <span class="badge-blue">2025.01 ~ 2026.12</span>
-          <span class="badge-gold">우수 활동 선정 · 특별 성과 보상 수여</span>
-        </div>
-        <ul class="bullet-list">
-          <li><strong>활동 이력</strong>: 2025년 MS SCM담당 JB (2025.01 ~ 2025.12) → 2026년 MS Operation 그룹 대표 JB (2026.01 ~ 2026.12)</li>
-          <li>구성원·경영진 간 Open Communication 프로그램 및 VOE(Voice of Employee) 피드백 채널 운영</li>
-          <li>구성원 가족 초청 행사 및 해외 법인 현지 교류·ES(Employee Satisfaction) 향상 활동 기획·지원</li>
-        </ul>
-      </div>
-    </section>
-
-    <div id="skills" class="two-col" style="scroll-margin-top: 68px;">
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">전문 분야 · 스킬</h2>
-          <span class="section-sub">SKILLS</span>
-        </div>
-        <div class="chips">
-          <span class="chip primary">SCM</span>
-          <span class="chip primary">Demand Planning</span>
-          <span class="chip primary">Supply Planning</span>
-          <span class="chip primary">S&amp;OP</span>
-          <span class="chip">공급망관리</span>
-          <span class="chip">수요예측</span>
-          <span class="chip">공급계획</span>
-          <span class="chip">생산계획</span>
-          <span class="chip">물류기획</span>
-          <span class="chip">재고관리</span>
-          <span class="chip">자재관리</span>
-          <span class="chip">프로세스개선</span>
-          <span class="chip">기획</span>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">자격증 · 외국어</h2>
-          <span class="section-sub">CERTIFICATIONS</span>
-        </div>
-        <div class="chips" style="margin-bottom: 14px;">
-          <span class="chip primary">물류관리사</span>
-          <span class="chip">유통관리사 2급</span>
-          <span class="chip">ERP 물류 1급</span>
-          <span class="chip">ERP 생산 1급</span>
-        </div>
-        <div style="font-size: 14px; color: var(--text-secondary);">
-          <strong>외국어</strong> · 영어 (일상 회화 가능)
-        </div>
-      </section>
-    </div>
-
-    <section id="education" class="section">
-      <div class="section-head">
-        <h2 class="section-title">학력</h2>
-        <span class="section-sub">EDUCATION</span>
-      </div>
-
-      <div class="edu-item">
-        <div class="edu-top">
-          <span class="edu-school">고려대학교 대학원</span>
-          <span class="period-tag">2020 ~ 2022</span>
-        </div>
-        <div class="edu-major">경영학 석사 · Logistics, Service &amp; Operations Management (LSOM · 물류·서비스·오퍼레이션 관리)</div>
-        <button class="thesis-toggle" type="button" onclick="toggleThesis(this)">석사학위 논문 요약 보기</button>
-        <div class="thesis-box" id="thesisBox">
-          <strong>Supply Shortage Response Strategies under COVID-19: Case Study of Global Automakers (2022.08)</strong><br />
-          COVID-19 팬데믹 기간 글로벌 완성차 5개사(Toyota, Volkswagen, GM, Hyundai Motor, Ford)의 공급망 차질 및 부품 부족 대응 전략을 비교·분석한 연구입니다. 2019년 12월부터 약 2년간 8개 주요 언론 매체 기사 773건을 수집해 귀납적 사례연구(Inductive Case Study)를 수행하고 13가지 대응 전략을 도출했습니다. Event Time과 Response Time 비교를 통해 신속 대응은 공급 측면, 장기 대응은 생산능력·제조 운영 측면에 집중됨을 규명하며 공급망 회복탄력성(Supply Chain Resilience) 시사점을 제시했습니다.
-        </div>
-      </div>
-
-      <div class="edu-item">
-        <div class="edu-top">
-          <span class="edu-school">인천대학교</span>
-          <span class="period-tag">2014 ~ 2020</span>
-        </div>
-        <div class="edu-major">물류학 학사 · 문학사 (복수전공)</div>
-      </div>
-
-      <div class="edu-item">
-        <div class="edu-top">
-          <span class="edu-school">부천고등학교</span>
-          <span class="period-tag">2010 ~ 2013</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="awards" class="section">
-      <div class="section-head">
-        <h2 class="section-title">수상 및 기타 이력</h2>
-        <span class="section-sub">AWARDS &amp; PRESS</span>
-      </div>
-
-      <div class="award-item">
-        <span class="award-title">LG전자 MS본부 우수 성과 인정 및 특별 성과 보상 2회 수여</span>
-        <span class="award-desc">S&amp;OP 운영 프로세스 개선, 유럽 Demand/Supply 통합 운영 성과</span>
-      </div>
-      <div class="award-item">
-        <span class="award-title">LG전자 MS Operation 그룹 주니어보드 대표 활동 (우수 활동 선정 및 특별 성과 보상 수여)</span>
-        <span class="award-desc">2025 MS SCM담당 JB / 2026 MS Operation 그룹 대표 JB · 2025.01 ~ 2026.12</span>
-      </div>
-      <div class="award-item">
-        <span class="award-title">LG전자 사내 AX 해커톤 「SP On-time Operation」 Top 30 본선 진출</span>
-        <span class="award-desc">기획 PO · 2026.09 ~ 2026.11</span>
-      </div>
-      <div class="award-item">
-        <span class="award-title">제7회 ULS 창의성 공모전 우수상 수상 (2020.11)</span>
-        <span class="award-desc">한국파렛트풀·(사)한국파렛트컨테이너협회 주관 · 친환경 랩핑 프로세스 제안</span>
-        <a class="ext-link" href="https://ksg.co.kr/news/main_newsView.jsp?pNum=128411" target="_blank" rel="noopener noreferrer">관련 기사 보기 (코리아쉬핑가제트) ↗</a>
-      </div>
-    </section>
-
-    <footer class="footer">
-      신인혁 · Global TV SCM Demand &amp; Supply Planner · Last updated 2026.12.15
-    </footer>
   </div>
 
   <script>
     function toggleThesis(btn) {
-      const box = document.getElementById('thesisBox');
-      const isOpen = box.classList.toggle('open');
-      btn.textContent = isOpen ? '석사학위 논문 요약 접기' : '석사학위 논문 요약 보기';
+      const panel = document.getElementById('thesis-panel');
+      const open = panel.classList.toggle('open');
+      btn.textContent = open ? '석사학위 논문 접기' : '석사학위 논문 보기';
     }
   </script>
 </body>
