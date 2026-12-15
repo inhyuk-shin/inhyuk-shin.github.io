@@ -11,18 +11,19 @@
   </style>
 </head>
 <body>
-  <figure><figcaption>dark · org</figcaption><iframe data-theme="dark" data-target=".org" src="index.html?v=9"></iframe></figure>
-  <figure><figcaption>light · org</figcaption><iframe data-target=".org" src="index.html?v=9"></iframe></figure>
-  <figure><figcaption>dark · mid scroll</figcaption><iframe data-theme="dark" data-target="#experience .role:nth-of-type(2)" src="index.html?v=9"></iframe></figure>
-  <figure><figcaption>light · mid scroll</figcaption><iframe data-target="#experience .role:nth-of-type(2)" src="index.html?v=9"></iframe></figure>
+  <figure><figcaption>dark · org</figcaption><iframe data-theme="dark" data-target=".org" src="index.html?v=10"></iframe></figure>
+  <figure><figcaption>light · org</figcaption><iframe data-target=".org" src="index.html?v=10"></iframe></figure>
+  <figure><figcaption>dark · mid scroll</figcaption><iframe data-theme="dark" data-target=".role" data-index="1" data-offset="40" src="index.html?v=10"></iframe></figure>
+  <figure><figcaption>light · mid scroll</figcaption><iframe data-target=".role" data-index="1" data-offset="40" src="index.html?v=10"></iframe></figure>
   <script>
     document.querySelectorAll('iframe').forEach(function (f) {
       f.addEventListener('load', function () {
         var d = f.contentDocument, w = f.contentWindow;
         if (!d) return;
         if (f.dataset.theme) d.documentElement.setAttribute('data-theme', f.dataset.theme);
-        var el = d.querySelector(f.dataset.target);
-        if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 80);
+        var els = d.querySelectorAll(f.dataset.target || 'body');
+        var el = els[Number(f.dataset.index || 0)];
+        if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - Number(f.dataset.offset || 80));
       });
     });
   </script>
