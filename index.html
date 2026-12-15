@@ -72,6 +72,8 @@
       line-height: 1.68;
       letter-spacing: -0.006em;
       font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -128,13 +130,14 @@
 
     .ctl svg { width: 15px; height: 15px; display: block; }
 
-    .i-sun { display: none; }
-    :root[data-theme="dark"] .i-sun { display: block; }
-    :root[data-theme="dark"] .i-moon { display: none; }
+        .i-sun { display: none; }
+    .ctl .i-sun { display: none; }
+    :root[data-theme="dark"] .ctl .i-sun { display: block; }
+    :root[data-theme="dark"] .ctl .i-moon { display: none; }
 
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .i-sun { display: block; }
-      :root:not([data-theme="light"]) .i-moon { display: none; }
+      :root:not([data-theme="light"]) .ctl .i-sun { display: block; }
+      :root:not([data-theme="light"]) .ctl .i-moon { display: none; }
     }
 
     /* ── Cover ──────────────────────────────────────────────── */
@@ -250,6 +253,10 @@
     .about { max-width: 660px; }
 
     .about .lede { margin-top: 0; font-size: 15px; line-height: 1.78; }
+
+    .about .lede li { padding-left: 0; }
+    .about .lede li + li { margin-top: 15px; }
+    .about .lede li::before { display: none; }
 
     /* ── Entry grid (date | body) ───────────────────────────── */
     .entry {
@@ -390,6 +397,7 @@
     /* ── Role blocks ────────────────────────────────────────── */
     .role { margin-top: 32px; }
     .role:first-of-type { margin-top: 34px; }
+    .role + .role { border-top: 1px solid var(--line); padding-top: 26px; }
 
     .role-head {
       display: flex;
@@ -440,6 +448,13 @@
       padding: 2px 7px;
       white-space: nowrap;
       vertical-align: 1px;
+    }
+
+    .badge.quiet {
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
     }
 
     /* ── Projects / awards ──────────────────────────────────── */
@@ -503,7 +518,7 @@
 
     .facts {
       display: grid;
-      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-columns: 118px minmax(0, 1fr);
       gap: 12px 20px;
       margin: 0;
       font-size: 13.5px;
@@ -648,8 +663,6 @@
       color: var(--muted);
       letter-spacing: 0;
     }
-
-    .cert-date { font-size: 12rem; }
 
     .cert-date {
       font-size: 12.5px;
@@ -810,6 +823,7 @@
 
       .role { margin-top: 16px; break-inside: auto; }
       .role:first-of-type { margin-top: 16px; }
+      .role + .role { padding-top: 12px; }
       .role-head h3 { font-size: 10.4pt; }
       .duty { margin-top: 9px; break-inside: avoid; }
       .duty h4 { font-size: 9.6pt; margin-bottom: 4px; }
@@ -926,19 +940,19 @@
           <div class="stats">
             <div class="stat">
               <b>773<small>건</small></b>
-              <span>석사논문 사례 데이터<br />(뉴스·산업 기사)</span>
+              <span>논문 사례 데이터<br />(뉴스·산업 기사)</span>
             </div>
             <div class="stat">
               <b>6<small>개 법인</small></b>
-              <span>유럽 권역 Demand Planning<br />(아시아 5개 법인도 담당)</span>
+              <span>유럽 Demand Planning<br />(아시아 5개 법인도 담당)</span>
             </div>
             <div class="stat">
               <b>65<small>″</small></b>
-              <span>유럽 전역 Supply Planning<br />(핵심 제품군)</span>
+              <span>유럽 Supply Planning<br />(핵심 제품군)</span>
             </div>
             <div class="stat">
               <b>2<small>회</small></b>
-              <span>MS본부 특별 성과 보상<br />(S&amp;OP · 유럽 통합 운영)</span>
+              <span>특별 성과 보상<br />(S&amp;OP · 유럽 통합 운영)</span>
             </div>
           </div>
 
@@ -976,7 +990,7 @@
             </div>
 
             <div class="duty">
-              <h4><span class="num">①</span> 아시아 권역 TV Demand Planning <span class="badge">2025.01 – 2026.06</span></h4>
+              <h4><span class="num">①</span> 아시아 권역 TV Demand Planning <span class="badge quiet">2025.01 – 2026.06</span></h4>
               <ul class="bullets">
                 <li>베트남, 태국, 홍콩, 대만, 중국 등 아시아 5개 법인 TV 전 제품군 Demand Planning 담당</li>
                 <li>Sell-out 트렌드 및 유통재고(Channel Inventory) 분석 기반 국가별 수요 변동 모니터링 및 적기 DM 입력 가이드</li>
@@ -985,7 +999,7 @@
             </div>
 
             <div class="duty">
-              <h4><span class="num">②</span> 유럽 권역 주요 법인 TV Demand Planning <span class="badge">2026.06 – 현재</span></h4>
+              <h4><span class="num">②</span> 유럽 권역 주요 법인 TV Demand Planning <span class="badge quiet">2026.06 – 현재</span></h4>
               <ul class="bullets">
                 <li>포르투갈, 이탈리아, 스웨덴, 폴란드, 헝가리, 루마니아 등 유럽 6개 법인 TV Demand Planning 담당</li>
                 <li>국가별 시장 특성·판매 시나리오·Sell-out 추이 및 유통재고를 반영한 주차별 수요 예측 및 DM 관리</li>
