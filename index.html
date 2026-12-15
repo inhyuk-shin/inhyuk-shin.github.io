@@ -1394,22 +1394,12 @@
       // E-mail: reveal the address as selectable text (the app screen has no clipboard API).
       var mailBtn = document.getElementById('mailBtn');
       var mailLine = document.getElementById('mailLine');
-      var mailHint = mailLine ? mailLine.querySelector('.mail-hint') : null;
-      var mailAddr = mailLine ? mailLine.querySelector('.mail-addr') : null;
 
       if (mailBtn && mailLine) {
         mailBtn.addEventListener('click', function () {
           var open = mailLine.hidden;
           mailLine.hidden = !open;
           mailBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          if (!open || !mailAddr) return;
-          var addr = (mailAddr.textContent || '').trim();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(addr).then(
-              function () { if (mailHint) mailHint.textContent = '복사됨'; },
-              function () {}
-            );
-          }
         });
       }
 
