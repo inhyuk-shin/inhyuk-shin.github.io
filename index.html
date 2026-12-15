@@ -195,18 +195,46 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      font-family: inherit;
       font-size: 12.5px;
       font-weight: 500;
+      line-height: inherit;
       color: var(--sub);
+      background: none;
       text-decoration: none;
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 6px 13px;
+      cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
+    .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
     .link:hover { color: var(--ink); border-color: var(--line-strong); }
     .link .arrow { color: var(--faint); font-size: 11px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 8px);
+      margin: 0;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 40;
+    }
+
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
     .portrait {
       width: 118px;
@@ -878,7 +906,6 @@
   </div>
 
   <main class="page">
-
     <!-- ── Cover ─────────────────────────────────────────────── -->
     <header class="cover">
       <div>
@@ -888,8 +915,8 @@
         <nav class="links no-print" aria-label="링크">
           <a class="link" href="https://www.linkedin.com/in/%EC%9D%B8%ED%98%81-%EC%8B%A0-91367b456/" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
           <a class="link" href="https://profile.rememberapp.co.kr/" target="_blank" rel="noopener">리멤버 <span class="arrow">↗</span></a>
-          <a class="link" href="mailto:tnldlsgur@gmail.com">이메일</a>
-          <a class="link" href="#" onclick="window.print(); return false;">PDF 저장</a>
+          <button class="link" type="button" id="mailBtn" data-mail="tnldlsgur@gmail.com">이메일</button>
+          <button class="link" type="button" onclick="window.print()">PDF 저장</button>
         </nav>
       </div>
       <img class="portrait" src="profile.jpg" alt="신인혁 증명사진" width="118" height="152" />
@@ -1323,6 +1350,8 @@
 
   </main>
 
+  <p class="toast no-print" id="toast" role="status" aria-live="polite"></p>
+
   <script>
     (function () {
       var root = document.documentElement;
@@ -1359,6 +1388,33 @@
       }
 
       paint();
+
+      // Copy the e-mail address to the clipboard (works in the app and in a browser).
+      var mailBtn = document.getElementById('mailBtn');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+      }
+
+      if (mailBtn) {
+        mailBtn.addEventListener('click', function () {
+          var addr = mailBtn.getAttribute('data-mail');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(
+              function () { toast(addr + ' 복사됨'); },
+              function () { toast(addr); }
+            );
+          } else {
+            toast(addr);
+          }
+        });
+      }
 
       // Print: open every course toggle so nothing is clipped on paper, then restore.
       var opened = [];
