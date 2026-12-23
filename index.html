@@ -738,6 +738,31 @@
       letter-spacing: 0.01em;
     }
 
+    .cert-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .cert-link {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-line);
+      white-space: nowrap;
+      transition: border-color 0.15s ease;
+    }
+
+    .cert-link:hover { border-bottom-color: var(--accent); }
+    .cert-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cert-link .arrow { font-size: 10.5px; }
+
+    .cert-block + .cert-block { margin-top: 38px; }
+
+    .cert-block .group-head { padding-top: 0; }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -1459,11 +1484,83 @@
           <p class="lang"><b>외국어</b>영어 (일상 회화 가능 · 글로벌 법인/거래선 실무 협업)</p>
         </div>
       </div>
+
+      <div class="entry cert-block">
+        <div class="entry-side">
+          <span class="entry-date">2026.12</span>
+          <span class="entry-note">6건</span>
+        </div>
+        <div class="entry-main">
+          <div class="group-head">AI 교육·배지 <span>AI Certifications &amp; Badges</span></div>
+
+          <div class="cert">
+            <div>
+              <div class="cert-name">Introduction to Generative AI</div>
+              <span class="cert-issuer">Google Skills (Google Cloud Skills Boost)</span>
+            </div>
+            <div class="cert-right">
+              <span class="cert-date">2026.12</span>
+            </div>
+          </div>
+
+          <div class="cert">
+            <div>
+              <div class="cert-name">AI Fluency: Framework &amp; Foundations</div>
+              <span class="cert-issuer">Anthropic Claude Academy</span>
+            </div>
+            <div class="cert-right">
+              <span class="cert-date">2026.12</span>
+              <a class="cert-link" href="https://academy.claude.com/verify/f86c56f85925caf464bc59d5c4cc257e" target="_blank" rel="noopener">Verify <span class="arrow">↗</span></a>
+            </div>
+          </div>
+
+          <div class="cert">
+            <div>
+              <div class="cert-name">AI concepts for developers and technology professionals</div>
+              <span class="cert-issuer">Microsoft Learn · Trophy + Badges 7</span>
+            </div>
+            <div class="cert-right">
+              <span class="cert-date">2026.12</span>
+              <a class="cert-link" href="https://learn.microsoft.com/api/achievements/share/en-us/98363438/E6T4XB8P?sharingId=49026E01EA18F49F" target="_blank" rel="noopener">Verify <span class="arrow">↗</span></a>
+            </div>
+          </div>
+
+          <div class="cert">
+            <div>
+              <div class="cert-name">Artificial Intelligence Fundamentals</div>
+              <span class="cert-issuer">IBM SkillsBuild</span>
+            </div>
+            <div class="cert-right">
+              <span class="cert-date">2026.12</span>
+            </div>
+          </div>
+
+          <div class="cert">
+            <div>
+              <div class="cert-name">Introduction to Generative AI - Art of the Possible</div>
+              <span class="cert-issuer">AWS Skill Builder</span>
+            </div>
+            <div class="cert-right">
+              <span class="cert-date">2026.12</span>
+            </div>
+          </div>
+
+          <div class="cert">
+            <div>
+              <div class="cert-name">AI for All: From Basics to GenAI Practice</div>
+              <span class="cert-issuer">NVIDIA Deep Learning Institute (DLI)</span>
+            </div>
+            <div class="cert-right">
+              <span class="cert-date">2026.12</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer class="colophon">
       <span>신인혁 (In Hyuk Shin) · Global TV SCM Demand &amp; Supply Planner</span>
-      <span>Last updated 2026.12.22</span>
+      <span>Last updated 2026.12.23</span>
     </footer>
 
   </main>
